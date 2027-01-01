@@ -1,0 +1,11 @@
+device=NVIDIA GB300 cc=10.3 sms=152 grid=1216 block=256 threads=311296 iters=262144
+repeat=0 fp32_ms=24.395679 fp64_ms=1236.481689
+repeat=1 fp32_ms=24.386496 fp64_ms=1237.191528
+repeat=2 fp32_ms=24.441313 fp64_ms=1237.206055
+repeat=3 fp32_ms=24.435488 fp64_ms=1237.143921
+repeat=4 fp32_ms=24.453377 fp64_ms=1237.140381
+achieved_fp32_tflops=53.540701
+achieved_fp64_tflops=1.055956
+achieved_fp32_over_fp64=50.703541
+best_fp32_ms=24.386496
+best_fp64_ms=1236.481689

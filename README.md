@@ -20,9 +20,10 @@ commits ahead of `origin/xpmath_enabled`.
 CPU coeff1-real histogram results are in `results/CPU/accuracy/` and
 `figures/CPU/`. GPU 12.8M kernel-time tables are in `results/B300/timing/`
 and `results/B200/timing/`. The ratio figure is
-`figures/GPU/box_kernel_time_ratios.png`. Raw 100k CSVs stay outside git.
-`Box_true.txt` stays outside git. GPU accuracy results are not in this
-commit.
+`figures/GPU/box_kernel_time_ratios.png`. The FP-skew study tables are in
+`results/CPU/timing/`, `results/B300/peak/`, `results/B200/peak/`, and
+`results/fp_skew_gap/`. Raw 100k CSVs stay outside git. `Box_true.txt`
+stays outside git. GPU accuracy results are not in this commit.
 
 ## Layout
 
@@ -75,3 +76,23 @@ scripts/run_b200_timing.sh
 
 JLSE `nvidia-smi` currently reports the B300 GPU as `NVIDIA GB300`. The B300
 scripts accept that name and require compute capability 10.3.
+
+## Reproduce the FP-skew comparison
+
+```bash
+python3 analysis/analyze_fp_skew_gap.py
+```
+
+This rebuilds `results/fp_skew_gap/` from the curated CPU mode-0 table,
+12.8M GPU tables, achieved peak ratios, cuobjdump summary, and compact
+Nsight summary. A full rerun uses:
+
+```bash
+scripts/run_cpu_timing_mode0.sh
+scripts/run_cuobjdump_gpu_binaries.sh
+# On a B300 or B200 node you already hold:
+GPU=B300 scripts/run_fp_peak_bench.sh
+GPU=B300 scripts/run_ncu_box_direct.sh
+```
+
+Nsight reports, cuobjdump SASS dumps, and campaign logs stay under `$WORK`.

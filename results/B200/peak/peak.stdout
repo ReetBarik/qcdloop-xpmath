@@ -1,0 +1,11 @@
+device=NVIDIA B200 cc=10.0 sms=148 grid=1184 block=256 threads=303104 iters=262144
+repeat=0 fp32_ms=25.677824 fp64_ms=35.124126
+repeat=1 fp32_ms=25.670464 fp64_ms=35.156258
+repeat=2 fp32_ms=25.670208 fp64_ms=35.137630
+repeat=3 fp32_ms=25.674400 fp64_ms=35.144543
+repeat=4 fp32_ms=25.670624 fp64_ms=35.150303
+achieved_fp32_tflops=49.524738
+achieved_fp64_tflops=36.194788
+achieved_fp32_over_fp64=1.368284
+best_fp32_ms=25.670208
+best_fp64_ms=35.124126
