@@ -18,8 +18,11 @@ Source is vendored from local `xpmath_enabled` tip
 commits ahead of `origin/xpmath_enabled`.
 
 CPU coeff1-real histogram results are in `results/CPU/accuracy/` and
-`figures/CPU/`. Raw 100k CSVs stay outside git. `Box_true.txt` stays outside
-git. GPU results are not in this commit.
+`figures/CPU/`. GPU 12.8M kernel-time tables are in `results/B300/timing/`
+and `results/B200/timing/`. The ratio figure is
+`figures/GPU/box_kernel_time_ratios.png`. Raw 100k CSVs stay outside git.
+`Box_true.txt` stays outside git. GPU accuracy results are not in this
+commit.
 
 ## Layout
 
@@ -48,5 +51,27 @@ python3 analysis/plot_coeff1_real_histograms.py score \
   --true "$BOX_TRUE"
 ```
 
-Binaries and raw CSVs land under `$WORK`. GPU builds (GB300, B200) are not
-wired yet.
+Binaries and raw CSVs land under `$WORK`.
+
+## Reproduce the GPU timing figure
+
+```bash
+# Rebuild the committed figure from the curated 12.8M tables:
+python3 analysis/plot_gpu_timing_ratios.py
+```
+
+A full GPU rerun needs a B300 or B200 node you already hold. The scripts do
+not ssh or submit jobs.
+
+```bash
+# On a B300 node:
+scripts/build_b300.sh
+scripts/run_b300_timing.sh
+
+# On a B200 node:
+scripts/build_b200.sh
+scripts/run_b200_timing.sh
+```
+
+JLSE `nvidia-smi` currently reports the B300 GPU as `NVIDIA GB300`. The B300
+scripts accept that name and require compute capability 10.3.

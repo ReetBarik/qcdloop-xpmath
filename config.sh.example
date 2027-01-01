@@ -11,8 +11,8 @@ export QCDLOOP_SRC=${QCDLOOP_SRC:-$REPO_ROOT/qcdloop}
 export KOKKOS_ROOT=${KOKKOS_ROOT:-$WORK/kokkos-install}
 export XPMATH_ROOT=${XPMATH_ROOT:-$WORK/xpmath-install}
 
-# CPU compile on the login node uses Serial Kokkos. GPU machines come later:
-# gb300 (graceblackwell00/01) and gb200 (blackwell00, NVIDIA B200).
+# CPU compile on the login node uses Serial Kokkos. GPU machines:
+# b300 (graceblackwell00/01, NVIDIA B300) and b200 (blackwell00, NVIDIA B200).
 export MACHINE=${MACHINE:-cpu}
 export BUILD_JOBS=${BUILD_JOBS:-8}
 
