@@ -1,0 +1,20 @@
+# Copy to config.sh (git-ignored) and edit. Scripts read paths from here.
+
+# Scratch area for builds and raw dumps. Not in git.
+export WORK=${WORK:-/vast/projects/pepper_hep/$USER/qcdloop_xpmath_work}
+
+# Vendored QCDLoop source (pinned in pins.env).
+export QCDLOOP_SRC=${QCDLOOP_SRC:-$REPO_ROOT/qcdloop}
+
+# Installed Kokkos 5.1 and xpmath-kokkos v0.4.0. Point at existing installs
+# or rebuild under $WORK.
+export KOKKOS_ROOT=${KOKKOS_ROOT:-$WORK/kokkos-install}
+export XPMATH_ROOT=${XPMATH_ROOT:-$WORK/xpmath-install}
+
+# CPU compile on the login node uses Serial Kokkos. GPU machines come later:
+# gb300 (graceblackwell00/01) and gb200 (blackwell00, NVIDIA B200).
+export MACHINE=${MACHINE:-cpu}
+export BUILD_JOBS=${BUILD_JOBS:-8}
+
+# FP128 reference used by the accuracy scripts. Keep outside git (1.3 GB).
+export BOX_TRUE=${BOX_TRUE:-$WORK/Box_true.txt}

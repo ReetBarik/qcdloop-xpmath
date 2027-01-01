@@ -1,0 +1,16 @@
+CPU coeff1-real precise digits vs Box_true.txt
+metric: Decimal precise digits, per-backend cap = bits * log10(2)
+pairing: integral tag + position within tag
+
+backend          n        min     median        max     n_zero      n_cap  n_nonfinite        cap
+dp         2100000   8.247817  15.254364  15.954590          0     293045            0  15.954590
+ff         2100000   6.904951  13.834774  14.449440          0     344033            0  14.449440
+ff_fast    2100000   6.904951  13.830945  14.449440          0     339692            0  14.449440
+tf         2100000  14.661035  21.556408  21.674160          0     879703            0  21.674160
+tf_fast    2100000  14.615739  21.554227  21.674160          0     875939            0  21.674160
+qf         2100000  18.890978  28.636607  28.898880          0     732117            0  28.898880
+qf_fast    2100000  18.890979  28.639851  28.898880          0     737529            0  28.898880
+dd         2100000  24.313796  30.870105  31.909180          0     119930            0  31.909180
+dd_fast    2100000  24.316360  30.870665  31.909180          0     119742            0  31.909180
+
+All backends paired 2100000 coeff1-real points.

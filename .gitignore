@@ -1,0 +1,19 @@
+# machine-specific configuration
+config.sh
+
+# out-of-source builds and regenerable products
+build*/
+*.o
+*.a
+__pycache__/
+*.pyc
+.mplconfig/
+
+# large reference and raw dumps stay outside git
+Box_true.txt
+*.npz
+*.pkl
+*.npy
+
+# local editor settings
+.vscode/
